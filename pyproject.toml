@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "constdollar"
+version = "1.0.0"
+description = "A backtesting study of constant-dollar rebalancing — the '$1 for every 1% it drops' rule — and the closed form that explains why it trades compounding for a volatility harvest"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Braiti" }]
+keywords = [
+    "quantitative-finance",
+    "backtesting",
+    "rebalancing",
+    "volatility-harvesting",
+    "constant-dollar",
+    "shannons-demon",
+    "survivorship-bias",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

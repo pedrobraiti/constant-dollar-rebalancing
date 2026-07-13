@@ -1,0 +1,57 @@
+# Configuração do estudo de rebalanceamento a dólar constante.
+# Nada aqui exige tocar em código: universos, período, custos, impostos e
+# variantes da regra saem todos deste arquivo.
+
+periodo:
+  inicio: "2006-01-01"
+  fim: "2026-07-01"
+
+carteira:
+  # A âncora: quanto se mantém em CADA ação. A regra "US$ 1 a cada 1% de queda"
+  # é exatamente o que recompõe uma posição de US$ 100 ao seu valor de âncora.
+  ancora_por_acao: 100.0
+
+  # Caixa pré-financiado por ação, em múltiplos da âncora. É o que sustenta as
+  # compras na queda. Se zerar, a estratégia não compra mais — é a ruína do
+  # sleeve. O capital total comprometido = ancora * (1 + multiplo_caixa).
+  multiplo_caixa: 2.0
+
+custos:
+  # Metade do spread bid-ask, cobrado em cada ponta. Mega caps americanas
+  # negociam a ~1-2 bps de spread total; 1 bp de meio-spread é generoso.
+  meio_spread_bps: 1.0
+  # Slippage adicional sobre o preço de execução.
+  slippage_bps: 1.0
+  # Corretagem por ordem (US$). A era zero-commission (pós-2019) é o caso base;
+  # o custo histórico real aparece na análise de sensibilidade.
+  corretagem_por_ordem: 0.0
+  # Ordens abaixo deste valor não são enviadas (evita poeira de US$ 0,003).
+  ordem_minima_usd: 1.0
+
+impostos:
+  # Ganho de capital de curto prazo (EUA): tributado como renda ordinária.
+  # A regra realiza ganhos o tempo todo — o arrasto fiscal é material.
+  aliquota_curto_prazo: 0.37
+  aliquota_longo_prazo: 0.20
+
+estrategias:
+  # Banda de tolerância (em % da âncora) antes de disparar a ordem. 0 = rebalanceia
+  # todo dia em que houver desvio (a leitura literal da regra).
+  banda_pct: 0.0
+  # Peso em ação do constant-mix (o primo teoricamente correto — Shannon's Demon).
+  peso_constant_mix: 0.5
+
+montecarlo:
+  n_simulacoes: 10000
+  # Hazard anual de falência (default) para uma large cap com grau de investimento.
+  # Referência: taxas de default cumulativas da Moody's/S&P para BBB (~0,3%/ano)
+  # e para o universo corporativo amplo (~1%/ano).
+  hazard_falencia_anual: 0.01
+  semente: 42
+
+dados:
+  # Proxy do caixa: T-bill de 13 semanas (taxa de desconto anualizada).
+  ticker_risk_free: "^IRX"
+  # Benchmark de mercado para a comparação de exposição casada.
+  ticker_mercado: "SPY"
+  diretorio_cache: "data/cache"
