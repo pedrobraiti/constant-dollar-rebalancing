@@ -221,6 +221,16 @@ exactly **three** land there — Citigroup, Bank of America and AIG. Every other
 universes, sits in the red. The frontier predicted this before a single backtest was run, and the data
 placed each dot exactly where the mathematics said it would go.*
 
+And here is the same fact as an autopsy, name by name — the two terms of the closed form stacked
+against what buy & hold earned on the identical stock:
+
+![P&L decomposition](output/figures/05_pnl_decomposition.png)
+
+*The blue bar is the log return the rule keeps; the gold bar on top of it is the volatility harvest it
+collects. Together they are the rule's entire P&L. The green bar beside them is buy & hold. On the
+three financial-crisis names the gold bar is enormous — AIG's harvest alone is **+$369** per $100 —
+and that is precisely where the rule wins. Everywhere else the green bar simply towers over both.*
+
 ---
 
 ### 5. The honest universe

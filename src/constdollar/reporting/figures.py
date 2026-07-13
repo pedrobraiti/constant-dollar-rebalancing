@@ -811,7 +811,21 @@ def fig_montecarlo_distribution(study: dict) -> Path:
         f"{mc.n_paths:,} Monte Carlo paths with a {mc.annual_hazard:.1%}/year bankruptcy hazard",
         loc="left",
     )
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper center")
+
+    # O eixo é cortado no percentil 97 do buy & hold; a barra da borda direita é
+    # o empilhamento do que ficou de fora. Sem esta nota, ela pareceria uma moda —
+    # e ela é justamente o contrário: é a cauda que a regra não tem.
+    ax.annotate(
+        "right tail clipped here →\n(buy & hold only; the rule\nhas no paths this far out)",
+        xy=(0.965, 0.12), xycoords="axes fraction", ha="right", fontsize=7.5,
+        color=POSITIVE, style="italic",
+    )
+    ax.annotate(
+        "the rule's cash\nfed to the corpse",
+        xy=(0.012, 0.60), xycoords="axes fraction", ha="left", fontsize=8,
+        color=NEGATIVE, fontweight="bold",
+    )
 
     ax.text(
         0.99, 0.55,
